@@ -22,4 +22,8 @@
 - Plan Mode: Focus on planning and figuring out details before implementation.
 - Manual Mode: User manually approve each command and edits before execution.
 - AutoMode: AI executes commands and edits automatically without user approval.
-- My personal tip : Always Start with Plan mode to figure out details before moving to implementation
+- My personal tips for choosing different modes
+  -  Always Start with Plan mode to figure out details before moving to implementation
+  -  Most of the time, just use auto mode to execute your plan, only choose manual mode when you're doing something critical that requires careful oversight.
+  -  If you'll use manual mode as default then you'll soon get exhausted from approving every single action and you'll stop reviewing properly, so reserve it for critical tasks.
+ 
