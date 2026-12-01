@@ -28,6 +28,8 @@
 - `Claude.md` : Contains documentation for interacting with Claude AI and related slash commands.
 
 ## Slash Commands
+- `/init` - Initialize a new Claude AI session
 - `/context` - Display the current context for Claude AI
 - `/clear` - Clear the current context for Claude AI
 - `/usage` - Display Current status and usage statistics for Claude AI
+- `/rewind` - Rewind the current conversation to a previous state
