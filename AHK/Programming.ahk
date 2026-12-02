@@ -1,57 +1,54 @@
-﻿  ; #Warn  ; Enable warnings to assist with detecting common errors.
-    SendMode Input  ; Recommended for new scripts due to its superior speed and reliability.
-    SetWorkingDir %A_ScriptDir%  ; Ensures a consistent starting directory.
+﻿#Requires AutoHotkey v2.0
+#SingleInstance Force
 
-    ; AHK Command       ; key   = Effect        (Description)
+; AHK Command           ; key   = Effect        (Description)
 
-    ; ALT Keypress Implied for all below
+; ALT Keypress Implied for all below
 
-    !i::Send {UP}       ; i UP          (Cursor up line)
-    !k::Send {DOWN}     ; k DOWN            (Cursor down line)
+!i::Send "{Up}"         ; i UP          (Cursor up line)
+!k::Send "{Down}"       ; k DOWN        (Cursor down line)
 
-    !j::Send {LEFT}     ; j LEFT        (Cursor left one character)
-    !l::Send {RIGHT}    ; l RIGHT       (Cursor right one character)
+!j::Send "{Left}"       ; j LEFT        (Cursor left one character)
+!l::Send "{Right}"      ; l RIGHT       (Cursor right one character)
 
-    !h::Send {HOME}     ; h     ALT + RIGHT (Cursor to beginning of line)
-    !;::Send {END}      ; ; ALT + LEFT  (Cursor to end of line)
+!h::Send "{Home}"       ; h HOME        (Cursor to beginning of line)
+!;::Send "{End}"        ; ; END         (Cursor to end of line)
 
-    !u::Send ^{HOME}    ; h     SHIFT + HOME    (Cursor to beginning of document)
-    !o::Send ^{END}     ; o SHIFT + END (Cursor to end of document)
+!u::Send "^{Home}"      ; u CTRL + HOME (Cursor to beginning of document)
+!o::Send "^{End}"       ; o CTRL + END  (Cursor to end of document)
 
-    ; CTRL + ALT Keypress Implied for all below
+; CTRL + ALT Keypress Implied for all below
 
-    !^j::Send ^{LEFT}   ; j     CTRL + LEFT (Cursor left per word)
-    !^l::Send ^{RIGHT}  ; l CTRL + RIGHT    (Cursor right per word)
+!^j::Send "^{Left}"     ; j CTRL + LEFT     (Cursor left per word)
+!^l::Send "^{Right}"    ; l CTRL + RIGHT    (Cursor right per word)
 
-    ; SHIFT + ALT Keypress Implied for all below
+; SHIFT + ALT Keypress Implied for all below
 
-    !+i::Send +{UP}     ; i SHIFT + UP  (Highlight per line)
-    !+k::Send +{DOWN}   ; k SHIFT + DOWN    (Highlight per line)
+!+i::Send "+{Up}"       ; i SHIFT + UP      (Highlight per line)
+!+k::Send "+{Down}"     ; k SHIFT + DOWN    (Highlight per line)
 
-    !+j::Send +{LEFT}   ; j SHIFT + LEFT    (Highlight per character)
-    !+l::Send +{RIGHT}  ; l SHIFT + RIGHT   (Highlight per character)
+!+j::Send "+{Left}"     ; j SHIFT + LEFT    (Highlight per character)
+!+l::Send "+{Right}"    ; l SHIFT + RIGHT   (Highlight per character)
 
-    !+h::Send +{HOME}   ; h SHIFT + ALT + LEFT  (Highlight to beginning of line)
-    !+;::Send +{END}    ; ; SHIFT + ALT + RIGHT (Hightlight to end of line)
+!+h::Send "+{Home}"     ; h SHIFT + HOME    (Highlight to beginning of line)
+!+;::Send "+{End}"      ; ; SHIFT + END     (Highlight to end of line)
 
-    !+u::Send ^+{HOME}  ; u SHIFT + CTRL + HOME (Highlight to beggininng of document)
-    !+o::Send ^+{END}   ; o SHIFT + CTRL + END  (Hightlight to end of document)
+!+u::Send "^+{Home}"    ; u SHIFT + CTRL + HOME (Highlight to beginning of document)
+!+o::Send "^+{End}"     ; o SHIFT + CTRL + END  (Highlight to end of document)
 
-    ; SHIFT + CTRL + ALT Keypress Implied for all below
+; SHIFT + CTRL + ALT Keypress Implied for all below
 
-    !+^j::Send +^{LEFT}     ; j SHIFT + CTRL + LEFT (Highlight per word)
-    !+^l::Send +^{RIGHT}    ; l SHIFT + CTRL + RIGHT    (Hightlight per word)
+!+^j::Send "+^{Left}"   ; j SHIFT + CTRL + LEFT     (Highlight per word)
+!+^l::Send "+^{Right}"  ; l SHIFT + CTRL + RIGHT    (Highlight per word)
 
-    !+^i::Send +!{UP}   ; i SHIFT + ALT + UP    (Multiply cursor up)
-    !+^k::Send +!{DOWN} ; k SHIFT + ALT + DOWN  (Multiply cursor down)
+!+^i::Send "+!{Up}"     ; i SHIFT + ALT + UP    (Multiple cursor up)
+!+^k::Send "+!{Down}"   ; k SHIFT + ALT + DOWN  (Multiple cursor down)
 
-    ; CTRL + SHIFT Keypress Implied for all below
+; CTRL + SHIFT Keypress Implied for all below
 
-    +^i::Send +^{UP}
-    +^k::Send +^{DOWN}
++^i::Send "+^{Up}"
++^k::Send "+^{Down}"
 
 ; Mouse Macro
-    +^#Left::Send {BackSpace}
-    +^#Right::Send {Delete}
-
-  
++^#Left::Send "{BackSpace}"
++^#Right::Send "{Delete}"

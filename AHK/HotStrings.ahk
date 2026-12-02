@@ -1,14 +1,12 @@
-#NoEnv  ; Recommended for performance and compatibility with future AutoHotkey releases.
-; #Warn  ; Enable warnings to assist with detecting common errors.
-SendMode Input  ; Recommended for new scripts due to its superior speed and reliability.
-#SingleInstance force
+#Requires AutoHotkey v2.0
+#SingleInstance Force
 
 ;Company
 :o:nds::Nodes Automations
 
 ;Git
-:0:gct::git clone https://github.com/NodesAutomations/Template_
-:0:gcvba::git clone https://github.com/NodesAutomations/Template_VBA
+:o:gct::git clone https://github.com/NodesAutomations/Template_
+:o:gcvba::git clone https://github.com/NodesAutomations/Template_VBA
 
 ;Bookmarks
 :o:yurl::https://www.youtube.com/NodesAutomations
@@ -42,13 +40,11 @@ SendMode Input  ; Recommended for new scripts due to its superior speed and reli
 :o:eshrug::🤷‍♂️
 
 ;Date
-:o:ddmmyy::
-FormatTime, CurrentDateTime,, dd-MM-yy
-SendInput %CurrentDateTime%
-return
+:o:ddmmyy::{
+    SendInput FormatTime(, "dd-MM-yy")
+}
 
 ;Date
-:o:yyyymmdd::
-FormatTime, CurrentDateTime,, yyyy-MM-dd
-SendInput %CurrentDateTime%
-return
+:o:yyyymmdd::{
+    SendInput FormatTime(, "yyyy-MM-dd")
+}
