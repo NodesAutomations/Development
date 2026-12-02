@@ -62,6 +62,28 @@ MouseIsOver(WinTitle)
 ^+u::SendInput "{Ctrl down}{Click left}"
 ^+o::SendInput "{Ctrl down}{Click right}"
 
+;Jump Mouse to center of the other monitor [ALT + `]
+!SC029::JumpToOtherMonitor()   ; SC029 = backtick/tilde key (avoids escaping ` in v2)
+
+JumpToOtherMonitor()
+{
+    count := MonitorGetCount()
+    MouseGetPos &x, &y
+    current := MonitorGetPrimary()          ; fallback if the cursor is somehow off every monitor
+    Loop count
+    {
+        MonitorGet A_Index, &L, &T, &R, &B
+        if (x >= L && x < R && y >= T && y < B)
+        {
+            current := A_Index
+            break
+        }
+    }
+    target := Mod(current, count) + 1      ; next monitor; with 2 monitors this toggles 1 <-> 2
+    MonitorGet target, &L, &T, &R, &B
+    MouseMove (L + R) // 2, (T + B) // 2, 0  ; instant jump
+}
+
 ; Open Windows Terminal in current folder or default location
 #t::
 {
